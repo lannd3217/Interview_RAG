@@ -14,9 +14,9 @@
 
 The AI mentor currently draws from **9 carefully curated sources**:
 
-**PDF Books:**
+**PDF Books** (not included in this repo, see the note below):
 - Machine Learning Interviews (Susan Shu Chang)
-- Cracking the Data Science Interview
+- Cracking the Data Science Interview (Leondra R. Gonzalez, Aaren Stubberfield)
 - Statistical Methods for Data Science
 - A/B Testing: A Systematic Literature Review
 - Meta ML Interview Prep (Initial + Onsite)
@@ -28,6 +28,8 @@ The AI mentor currently draws from **9 carefully curated sources**:
 - Reddit_DS_NewGrad.txt: Real candidate experiences, job search stories, and peer advice from the Data Science new grad community
 
 This combination ensures responses are both technically rigorous and grounded in real-world job search realities.
+
+> **Bring your own books.** The three books above are copyrighted, so their PDFs are not in this repository. To rebuild the full knowledge base, put your own legally obtained copies (or any other PDFs and .txt files you want the mentor to draw on) in `./docs`, then re-run `InterviewRAG.ipynb` to rebuild the vector store. The pipeline loads every `*.pdf` and `*.txt` in that folder, so it works with whatever sources you supply. The evaluation results in `ragas_results.csv` were produced with all of the sources listed here.
 
 ## II. How It Works
 
@@ -53,9 +55,11 @@ Python 3.8+
 CUDA-capable GPU (recommended for generation)
 8GB+ RAM
 ### Setup
-#### 1. Add PDF books and TXT forum files to ./docs folder
+#### 1. Add PDF books and TXT forum files to ./docs folder (see "Bring your own books" above)
 #### 2. Set environment variables
 export OPENAI_API_KEY="your-openai-api-key"  # For RAGAS evaluation only
+
+In Colab, the notebooks read `GITHUB_TOKEN`, `GIT_EMAIL` and `OPEN_AI` from Colab secrets (`userdata`).
 #### 3. Run ingestion pipeline and builde vector store
 jupyter notebook InterviewRAG.ipynb
 #### 4. Retrieval and answer generation
